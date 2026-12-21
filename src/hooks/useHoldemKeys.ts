@@ -15,23 +15,53 @@ export type HoldemKeyHandlers = {
   onAllIn(): void;
   onConfirm(): void;
   onTogglePause(): void;
+  /** True while an overlay card (pause, abandon confirm, result) is shown. */
+  overlayUp?(): boolean;
 };
+
+/**
+ * Whether Enter / Space belong to the focused button rather than to the game. While an overlay card is shown, a
+ * button outside it that took focus from a pointer press (`clickFocused`) gives the keys up to the card, so the
+ * card's shortcut works and the key does not re-click that button. A button reached with the keyboard, or one
+ * inside the card, keeps them. (`:focus-visible` cannot tell: Chrome turns it on with the key press itself.)
+ */
+function keyStaysOnButton(target: EventTarget | null, overlayUp: boolean, clickFocused: EventTarget | null): boolean {
+  if ((target as HTMLElement | null)?.tagName !== 'BUTTON') return false;
+  if (!overlayUp || (target as HTMLElement).closest('.arc-overlay')) return true;
+  return target !== clickFocused;
+}
 
 /** One window listener for the game's hotkeys (handlers through a ref; ignores typing and modifiers). */
 export function useHoldemKeys(h: HoldemKeyHandlers): void {
   const ref = useRef(h);
   ref.current = h;
   useEffect(() => {
+    // The element a pointer press focused (a clicked button); a key press or keyboard focus clears it.
+    let pressing = false;
+    let clickFocused: EventTarget | null = null;
+    const onPointerDown = () => {
+      pressing = true;
+    };
+    const onFocusIn = (e: FocusEvent) => {
+      clickFocused = pressing ? e.target : null;
+      pressing = false;
+    };
     const onKey = (e: KeyboardEvent) => {
+      pressing = false;
       if (shouldIgnoreKey(e)) return;
       const k = ref.current;
-      const onButton = (e.target as HTMLElement | null)?.tagName === 'BUTTON';
+      const onButton = keyStaysOnButton(e.target, k.overlayUp?.() ?? false, clickFocused);
+      // A click-focused button gives the key up: drop its focus so the key's release cannot click it as well.
+      const release = () => {
+        if ((e.target as HTMLElement | null)?.tagName === 'BUTTON') (e.target as HTMLElement).blur();
+      };
       if (k.dialog) {
         if (e.key === 'Escape') {
           e.preventDefault();
           k.onDialogCancel();
         } else if (e.key === 'Enter' && !onButton) {
           e.preventDefault();
+          release();
           k.onDialogConfirm();
         }
         return;
@@ -71,17 +101,25 @@ export function useHoldemKeys(h: HoldemKeyHandlers): void {
           // A focused button handles Enter natively (one click).
           if (onButton) return;
           e.preventDefault();
+          release();
           k.onConfirm();
           break;
         case ' ':
           if (onButton) return;
           e.preventDefault();
+          release();
           k.onPrimary();
           break;
         default:
       }
     };
     window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
+    window.addEventListener('pointerdown', onPointerDown, true);
+    window.addEventListener('focusin', onFocusIn, true);
+    return () => {
+      window.removeEventListener('keydown', onKey);
+      window.removeEventListener('pointerdown', onPointerDown, true);
+      window.removeEventListener('focusin', onFocusIn, true);
+    };
   }, []);
 }

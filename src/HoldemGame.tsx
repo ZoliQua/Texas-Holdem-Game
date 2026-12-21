@@ -335,7 +335,10 @@ export function HoldemGame(props: ArcadeGameProps = {}) {
   const legal = running && !dialogOpen ? playerLegal(game) : null;
   const onAction = useCallback((a: Action) => dispatch({ type: 'player', action: a }), []);
 
+  // Set once the overlay is known (below): the key hook lets the card take Enter / Space from a click-focused button.
+  const overlayUpRef = useRef(false);
   useHoldemKeys({
+    overlayUp: () => overlayUpRef.current,
     dialog: dialogOpen,
     onDialogConfirm: () => {
       if (rulesOpen || finishOpen) return;
@@ -442,6 +445,8 @@ export function HoldemGame(props: ArcadeGameProps = {}) {
       actions: [{ label: tr('newTournament'), onClick: toSetup, primary: true, kbd: 'Enter' }],
     };
   }
+
+  overlayUpRef.current = overlay !== null;
 
   const pot = potSize(t);
   const style = { '--game-color': 'var(--game-holdem)' } as CSSProperties;
