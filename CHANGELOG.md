@@ -6,6 +6,11 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.2.3] — 2026-12-22
+
+### Fixed
+- A button that already had keyboard focus and is then clicked counts as clicked: the card takes Space / Enter.
+
 ## [1.2.2] — 2026-12-21
 
 ### Fixed
