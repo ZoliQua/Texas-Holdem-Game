@@ -50,3 +50,18 @@ describe('overlay shortcuts after a mouse click', () => {
     expect(screen.getByRole('dialog', { name: 'Abandon this tournament?' })).toBeTruthy();
   });
 });
+
+describe('a button that had keyboard focus and is then clicked', () => {
+  it('gives Enter to the abandon card', () => {
+    const btn = midGame();
+    act(() => btn.focus());
+    act(() => {
+      fireEvent.pointerDown(btn, { button: 0 });
+      fireEvent.pointerUp(btn, { button: 0 });
+      fireEvent.click(btn);
+    });
+    expect(screen.getByRole('dialog', { name: 'Abandon this tournament?' })).toBeTruthy();
+    keyOn(btn, 'Enter');
+    expect(screen.queryByRole('dialog', { name: 'Abandon this tournament?' })).toBeNull();
+  });
+});
