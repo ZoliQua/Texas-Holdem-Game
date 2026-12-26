@@ -6,7 +6,7 @@ No-Limit-Texas-Hold'em-Turniere mit **React 18**, **Vite** und **TypeScript** �
 **15 eigene Cartoon-Bots**, jeder mit Gesicht, Spielstil, Spielstärke und ein, zwei sichtbaren Tells. Ein animierter SVG-Tisch in
 drei Designs, ein farbenblindfreundliches Deck, Sprechblasen für jede Aktion und ein vollständiger Handverlauf machen eine Partie von
 20–60 Minuten leicht verfolgbar.
-Läuft allein **und** als eines der achtzehn Spiele von **[Zoltan's Arcade](https://github.com/ZoliQua/Arcade-Game-Center)** –
+Läuft allein **und** als eines der einundzwanzig Spiele von **[Zoltan's Arcade](https://github.com/ZoliQua/Arcade-Game-Center)** –
 spiel es auf [dulzoltan.hu/arcade/#/play/holdem](https://dulzoltan.hu/arcade/#/play/holdem).
 
 [![CI](https://github.com/ZoliQua/Texas-Holdem-Game/actions/workflows/ci.yml/badge.svg)](https://github.com/ZoliQua/Texas-Holdem-Game/actions/workflows/ci.yml)
@@ -62,6 +62,9 @@ Jedes Spiel ist ein eigenständiges Repo, das sich auch ins Portal einklinkt. Al
 | ♟️ Dame | [Checkers-Game](https://github.com/ZoliQua/Checkers-Game) | Strategie |
 | 🔳 Sudoku | [Sudoku-Game](https://github.com/ZoliQua/Sudoku-Game) | Logik |
 | 🖼️ Nonogramm | [Nonogram-Game](https://github.com/ZoliQua/Nonogram-Game) | Logik |
+| 🌓 Reversi | [Reversi-Game](https://github.com/ZoliQua/Reversi-Game) | Strategie |
+| 🀫 Mahjong-Solitär | [Mahjong-Solitaire-Game](https://github.com/ZoliQua/Mahjong-Solitaire-Game) | Puzzle |
+| 🔤 Worträtsel | [Word-Guess-Game](https://github.com/ZoliQua/Word-Guess-Game) | Wortspiel |
 
 ## ✨ Funktionen
 

@@ -6,7 +6,7 @@ No-limit Texas Hold'em versenyek **React 18**, **Vite** és **TypeScript** alapo
 rajzfilmes gépi ellenfél** ellen, mindegyiknek saját arca, játékstílusa, erőssége és egy-két látható árulkodó szokása van. Animált
 SVG-asztal három kinézettel, színtévesztőknek is jól olvasható pakli, minden lépéshez szövegbuborék és teljes leosztásnapló teszi
 könnyen követhetővé a 20–60 perces játékot.
-Önállóan **és** a **[Zoltan's Arcade](https://github.com/ZoliQua/Arcade-Game-Center)** tizennyolc játékának egyikeként is fut –
+Önállóan **és** a **[Zoltan's Arcade](https://github.com/ZoliQua/Arcade-Game-Center)** huszonegy játékának egyikeként is fut –
 játszd itt: [dulzoltan.hu/arcade/#/play/holdem](https://dulzoltan.hu/arcade/#/play/holdem).
 
 [![CI](https://github.com/ZoliQua/Texas-Holdem-Game/actions/workflows/ci.yml/badge.svg)](https://github.com/ZoliQua/Texas-Holdem-Game/actions/workflows/ci.yml)
@@ -62,6 +62,9 @@ Minden játék önálló repó, amely a portálba is beépül. Közös a dizájn
 | ♟️ Dáma | [Checkers-Game](https://github.com/ZoliQua/Checkers-Game) | Stratégia |
 | 🔳 Szudoku | [Sudoku-Game](https://github.com/ZoliQua/Sudoku-Game) | Logikai |
 | 🖼️ Nonogram | [Nonogram-Game](https://github.com/ZoliQua/Nonogram-Game) | Logikai |
+| 🌓 Reversi | [Reversi-Game](https://github.com/ZoliQua/Reversi-Game) | Stratégia |
+| 🀫 Mahjong pasziánsz | [Mahjong-Solitaire-Game](https://github.com/ZoliQua/Mahjong-Solitaire-Game) | Logikai |
+| 🔤 Szókitaláló | [Word-Guess-Game](https://github.com/ZoliQua/Word-Guess-Game) | Szójáték |
 
 ## ✨ Funkciók
 
