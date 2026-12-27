@@ -37,17 +37,24 @@ describe('overlay shortcuts after a mouse click', () => {
     expect(screen.getByRole('dialog', { name: 'New tournament' })).toBeTruthy();
   });
 
-  it('New tournament reached with the keyboard keeps Enter', () => {
-    const btn = midGame();
-    mouseClick(btn);
-    // Tab away and back: keyboard focus
+  // Enter on a keyboard-focused New tournament opens the abandon card; the next Enter confirms it (no re-click).
+  it('Enter confirms the abandon card opened with the keyboard from New tournament', () => {
+    const btn = midGame() as HTMLButtonElement;
+    // Tab reaches the button: a key press, then the focus.
     act(() => {
       fireEvent.keyDown(window, { key: 'Tab' });
-      btn.blur();
       btn.focus();
     });
-    keyOn(btn, 'Enter');
+    // The browser turns Enter on a focused button into a click.
+    act(() => {
+      fireEvent.keyDown(btn, { key: 'Enter' });
+      fireEvent.click(btn);
+    });
     expect(screen.getByRole('dialog', { name: 'Abandon this tournament?' })).toBeTruthy();
+    expect(btn.disabled).toBe(true);
+    keyOn(btn, 'Enter');
+    expect(screen.queryByRole('dialog', { name: 'Abandon this tournament?' })).toBeNull();
+    expect(screen.getByRole('dialog', { name: 'New tournament' })).toBeTruthy();
   });
 });
 

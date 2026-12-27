@@ -533,7 +533,7 @@ export function HoldemGame(props: ArcadeGameProps = {}) {
               <button type="button" className="arc-btn arc-btn--primary" onClick={status === 'idle' ? () => start(setup) : togglePause} disabled={finished}>
                 {status === 'running' ? k('pause') : status === 'paused' ? k('resume') : k('start')}
               </button>
-              <button type="button" className="arc-btn" onClick={requestNew} disabled={status === 'idle'}>
+              <button type="button" className="arc-btn" onClick={requestNew} disabled={status === 'idle' || confirmNew}>
                 {tr('newTournament')}
               </button>
             </div>

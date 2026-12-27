@@ -27,7 +27,8 @@ export type HoldemKeyHandlers = {
  * (`:focus-visible` cannot tell: Chrome turns it on with the key press itself.)
  */
 function keyStaysOnButton(target: EventTarget | null, overlayUp: boolean, clickFocused: EventTarget | null): boolean {
-  if ((target as HTMLElement | null)?.tagName !== 'BUTTON') return false;
+  // A disabled button answers nothing.
+  if ((target as HTMLElement | null)?.tagName !== 'BUTTON' || (target as HTMLButtonElement).disabled) return false;
   if (!overlayUp) return true;
   const el = target as HTMLElement;
   if (el.closest('.arc-overlay')) return true;
